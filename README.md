@@ -1,6 +1,6 @@
 # ChemMonitor Pro — Website
 
-Marketing and demo website for **ChemMonitor Pro v3.0**, a SCADA-grade Chemical Process Parameter Monitoring System built with Python and Streamlit.
+Marketing and demo website for **ChemMonitor Pro v3.0**, a Chemical Process Parameter Monitoring System built with Python and Streamlit.
 
 ## Pages
 
