@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reports — ChemMonitor Pro</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⚗</span>
+      <span class="logo-text">CHEM<span class="logo-accent">MONITOR</span></span>
+      <span class="logo-badge">PRO v3</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="units.html" class="nav-link">Plant Units</a></li>
+      <li><a href="reports.html" class="nav-link active">Reports</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="ph-tag">REPORTS & ANALYTICS</div>
+    <h1 class="ph-title">Session <span class="accent">Analytics</span></h1>
+    <p class="ph-desc">View session statistics, alert distribution, cross-unit comparisons, and export data from your monitoring session.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Summary Cards -->
+    <div class="rpt-summary-grid" id="rptSummary">
+      <div class="rpt-sum-card">
+        <div class="rsc-icon">📊</div>
+        <div class="rsc-val" id="rsc-readings">0</div>
+        <div class="rsc-lbl">Total Readings</div>
+      </div>
+      <div class="rpt-sum-card">
+        <div class="rsc-icon">🚨</div>
+        <div class="rsc-val" id="rsc-alerts">0</div>
+        <div class="rsc-lbl">Total Alerts</div>
+      </div>
+      <div class="rpt-sum-card">
+        <div class="rsc-icon">🔴</div>
+        <div class="rsc-val" id="rsc-critical">0</div>
+        <div class="rsc-lbl">Critical Events</div>
+      </div>
+      <div class="rpt-sum-card">
+        <div class="rsc-icon">✅</div>
+        <div class="rsc-val" id="rsc-uptime">100%</div>
+        <div class="rsc-lbl">Normal Readings</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="rpt-charts-row">
+      <div class="rpt-chart-card">
+        <div class="rcc-title">Alert Distribution by Unit</div>
+        <div id="rpt-alert-chart" style="height:300px"></div>
+      </div>
+      <div class="rpt-chart-card">
+        <div class="rcc-title">Average Temperature by Unit</div>
+        <div id="rpt-temp-chart" style="height:300px"></div>
+      </div>
+    </div>
+
+    <div class="rpt-charts-row">
+      <div class="rpt-chart-card" style="flex:1">
+        <div class="rcc-title">Parameter Averages — All Units</div>
+        <div id="rpt-avg-chart" style="height:300px"></div>
+      </div>
+    </div>
+
+    <!-- Alert Log Table -->
+    <div class="rcc-title" style="margin:32px 0 12px">Alert Event Log</div>
+    <div class="history-wrap">
+      <table class="history-table">
+        <thead><tr><th>#</th><th>Time</th><th>Unit</th><th>Level</th><th>Message</th></tr></thead>
+        <tbody id="rpt-alert-log"></tbody>
+      </table>
+      <div class="history-empty" id="rpt-alert-empty">No alerts recorded in this session.</div>
+    </div>
+
+    <!-- Export Buttons -->
+    <div class="rpt-export-row">
+      <div class="rpt-export-card">
+        <div class="rec-icon">📥</div>
+        <h3>Export Readings CSV</h3>
+        <p>Download all sensor readings from this session as a CSV file.</p>
+        <button class="cta-primary" id="exportReadingsBtn" style="border:none;cursor:pointer;margin-top:12px">⬇️ Download Readings CSV</button>
+      </div>
+      <div class="rpt-export-card">
+        <div class="rec-icon">🚨</div>
+        <h3>Export Alerts CSV</h3>
+        <p>Download the complete alert log from this session.</p>
+        <button class="cta-primary" id="exportAlertsBtn" style="border:none;cursor:pointer;margin-top:12px">⬇️ Download Alerts CSV</button>
+      </div>
+      <div class="rpt-export-card">
+        <div class="rec-icon">📄</div>
+        <h3>Python PDF Report</h3>
+        <p>Full PDF reports (with charts) are available in the Streamlit app via ReportLab.</p>
+        <a href="dashboard.html" class="cta-secondary" style="display:inline-block;margin-top:12px">Open Streamlit App →</a>
+      </div>
+    </div>
+
+    <!-- Maintenance Log -->
+    <div class="rcc-title" style="margin:32px 0 12px">🔧 Maintenance Log</div>
+    <div class="maint-form-card">
+      <div class="mfc-fields">
+        <div class="mfc-field">
+          <label>Operator Name</label>
+          <input type="text" id="maint-op" placeholder="e.g. Ravi Kumar" class="dsb-input"/>
+        </div>
+        <div class="mfc-field">
+          <label>Section</label>
+          <select id="maint-sec" class="dsb-select">
+            <option value="Reactor Unit">⚛️ Reactor Unit</option>
+            <option value="Boiler Unit">🔥 Boiler Unit</option>
+            <option value="Cooling Unit">❄️ Cooling Unit</option>
+            <option value="Storage Tank">🛢️ Storage Tank</option>
+          </select>
+        </div>
+      </div>
+      <div class="mfc-field">
+        <label>Observation / Action Taken</label>
+        <textarea id="maint-note" rows="3" placeholder="e.g. Inspected pressure relief valve — nominal." class="dsb-textarea"></textarea>
+      </div>
+      <button class="cta-primary" id="saveMaintBtn" style="border:none;cursor:pointer;margin-top:8px">💾 Save Maintenance Entry</button>
+      <div id="maintSaved" class="maint-saved" style="display:none">✅ Entry saved!</div>
+    </div>
+
+    <div class="history-wrap" id="maintLogWrap" style="display:none">
+      <table class="history-table">
+        <thead><tr><th>#</th><th>Time</th><th>Section</th><th>Operator</th><th>Note</th></tr></thead>
+        <tbody id="maintLogBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center">
+      <span>© 2025 ChemMonitor Pro · <a href="index.html">Home</a> · <a href="dashboard.html">Dashboard</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

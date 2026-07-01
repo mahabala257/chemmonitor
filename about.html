@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — ChemMonitor Pro</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⚗</span>
+      <span class="logo-text">CHEM<span class="logo-accent">MONITOR</span></span>
+      <span class="logo-badge">PRO v3</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="units.html" class="nav-link">Plant Units</a></li>
+      <li><a href="reports.html" class="nav-link">Reports</a></li>
+      <li><a href="about.html" class="nav-link active">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="ph-tag">ABOUT THE PROJECT</div>
+    <h1 class="ph-title">Built for <span class="accent">Industrial</span><br/>Process Monitoring</h1>
+    <p class="ph-desc">A beginner-friendly yet professional Python project that using modern open-source tools.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Project overview -->
+    <div class="about-grid">
+      <div class="about-col">
+        <h2 class="about-h2">What Is This?</h2>
+        <p>ChemMonitor Pro is a <strong>Chemical Process Parameter Monitoring System</strong> built with Python and Streamlit.
+        It simulates the kind of SCADA (Supervisory Control and Data Acquisition) dashboards used in real chemical plants,
+        oil refineries, and manufacturing facilities.</p>
+        <p style="margin-top:14px">The project monitors 4 plant units simultaneously — Reactor, Boiler, Cooling, and Storage —
+        tracking Temperature, Pressure, pH Level, and Flow Rate in real time with threshold-based alerts,
+        trend analysis, and a full SQLite audit trail.</p>
+
+        <h2 class="about-h2" style="margin-top:36px">Project Goals</h2>
+        <ul class="about-list">
+          <li>Demonstrate real-time industrial monitoring concepts</li>
+          <li>Showcase Python's data stack (Pandas, Plotly, SQLite)</li>
+          <li>Build a professional SCADA-style UI with Streamlit</li>
+          <li>Practice threshold-based alert engineering</li>
+          <li>Create downloadable PDF and CSV reports</li>
+        </ul>
+      </div>
+
+      <div class="about-col">
+        <div class="about-info-card">
+          <div class="aic-row"><span class="aic-label">Project</span><span class="aic-val">ChemMonitor Pro</span></div>
+          <div class="aic-row"><span class="aic-label">Version</span><span class="aic-val">v3.0</span></div>
+          <div class="aic-row"><span class="aic-label">Language</span><span class="aic-val">Python 3.10+</span></div>
+          <div class="aic-row"><span class="aic-label">Framework</span><span class="aic-val">Streamlit</span></div>
+          <div class="aic-row"><span class="aic-label">Database</span><span class="aic-val">SQLite</span></div>
+          <div class="aic-row"><span class="aic-label">Charts</span><span class="aic-val">Plotly</span></div>
+          <div class="aic-row"><span class="aic-label">PDF</span><span class="aic-val">ReportLab</span></div>
+          <div class="aic-row"><span class="aic-label">Plant Units</span><span class="aic-val">4 (simultaneous)</span></div>
+          <div class="aic-row"><span class="aic-label">Parameters</span><span class="aic-val">4 per unit</span></div>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Features list -->
+    <h2 class="about-h2" style="margin-top:48px;text-align:center">All Features</h2>
+    <div class="all-features-grid">
+      <div class="af-item"><span class="af-num">01</span><h4>Live Plant Grid</h4><p>All 4 units shown simultaneously as industrial SCADA cards with colour-coded borders.</p></div>
+      <div class="af-item"><span class="af-num">02</span><h4>Auto-Refresh</h4><p>streamlit-autorefresh updates every 3–30 seconds with new simulated sensor values.</p></div>
+      <div class="af-item"><span class="af-num">03</span><h4>Threshold Alerts</h4><p>Per-section thresholds fire WARNING and CRITICAL alerts with blinking animations.</p></div>
+      <div class="af-item"><span class="af-num">04</span><h4>SQLite Database</h4><p>Every reading, alert and maintenance note stored with full timestamp audit trail.</p></div>
+      <div class="af-item"><span class="af-num">05</span><h4>Gauge Charts</h4><p>Plotly half-circle gauges per parameter with three colour zones (green/amber/red).</p></div>
+      <div class="af-item"><span class="af-num">06</span><h4>Trend Charts</h4><p>Time-series with critical threshold lines and hover tooltips for all parameters.</p></div>
+      <div class="af-item"><span class="af-num">07</span><h4>CSV Export</h4><p>Download readings and alert log as CSV files directly from the dashboard.</p></div>
+      <div class="af-item"><span class="af-num">08</span><h4>PDF Reports</h4><p>Full ReportLab PDFs with parameter summary, alert log, and recent readings table.</p></div>
+      <div class="af-item"><span class="af-num">09</span><h4>Simulation Modes</h4><p>Normal, Degraded, and Fault modes with speed multiplier for demo scenarios.</p></div>
+      <div class="af-item"><span class="af-num">10</span><h4>Maintenance Log</h4><p>Operators log observations and actions with section tags and CSV export.</p></div>
+      <div class="af-item"><span class="af-num">11</span><h4>Multi-Section Compare</h4><p>Cross-unit bar charts compare average values across all plant sections.</p></div>
+      <div class="af-item"><span class="af-num">12</span><h4>Process Status Panel</h4><p>Per-parameter status table showing Normal/Warning/Critical for the focused unit.</p></div>
+    </div>
+
+    <!-- Quick Start -->
+    <h2 class="about-h2" style="margin-top:48px;text-align:center">Quick Start</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Virtual Environment</h3>
+        <div class="code-block"><pre>python -m venv venv
+venv\Scripts\activate    # Windows
+source venv/bin/activate # Mac/Linux</pre></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Install Dependencies</h3>
+        <div class="code-block"><pre>pip install -r requirements.txt</pre></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Run the App</h3>
+        <div class="code-block"><pre>streamlit run app.py</pre></div>
+        <p>Opens at <strong>http://localhost:8501</strong></p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px">
+      <a href="dashboard.html" class="cta-primary">Open Live Dashboard →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">⚗ CHEMMONITOR PRO</div>
+        <p>Industrial SCADA-grade chemical process monitoring built with Python & Streamlit.</p>
+      </div>
+      <div class="footer-col">
+        <div class="fc-title">Pages</div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="units.html">Plant Units</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ChemMonitor Pro</span>
+      <span>v3.0</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

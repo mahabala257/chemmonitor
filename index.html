@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChemMonitor Pro — Industrial SCADA Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     SCANLINE OVERLAY + NOISE TEXTURE
+══════════════════════════════════════════════════ -->
+<div class="scanlines"></div>
+<div class="noise"></div>
+
+<!-- ═══════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⚗</span>
+      <span class="logo-text">CHEM<span class="logo-accent">MONITOR</span></span>
+      <span class="logo-badge">PRO v3</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="units.html" class="nav-link">Plant Units</a></li>
+      <li><a href="reports.html" class="nav-link">Reports</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+    </ul>
+    <a href="dashboard.html" class="btn-launch">
+      <span class="btn-dot"></span> Launch Dashboard
+    </a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge animate-fade-up" style="--delay:0s">
+      <span class="badge-dot"></span> REAL-TIME INDUSTRIAL MONITORING
+    </div>
+    <h1 class="hero-title animate-fade-up" style="--delay:.1s">
+      Chemical Process<br/>
+      <span class="title-accent">Parameter Monitoring</span><br/>
+      System
+    </h1>
+    <p class="hero-desc animate-fade-up" style="--delay:.2s">
+      A professional SCADA-grade dashboard that monitors all 4 plant units
+      simultaneously — Reactor, Boiler, Cooling & Storage — with live alerts,
+      trend analysis, PDF reports and a full SQLite audit trail.
+    </p>
+    <div class="hero-cta animate-fade-up" style="--delay:.3s">
+      <a href="dashboard.html" class="cta-primary">
+        <span>Open Dashboard</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="units.html" class="cta-secondary">View Plant Units</a>
+    </div>
+
+    <!-- live mini stats -->
+    <div class="hero-stats animate-fade-up" style="--delay:.4s">
+      <div class="hstat">
+        <span class="hstat-val" id="hstat-temp">--</span>
+        <span class="hstat-label">°C Avg Temp</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-val" id="hstat-pressure">--</span>
+        <span class="hstat-label">bar Avg Pressure</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-val" id="hstat-ph">--</span>
+        <span class="hstat-label">pH Level</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-val" id="hstat-units">4</span>
+        <span class="hstat-label">Units Online</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- hero terminal card -->
+  <div class="hero-terminal animate-slide-right" style="--delay:.2s">
+    <div class="term-bar">
+      <span class="term-dot td-red"></span>
+      <span class="term-dot td-yellow"></span>
+      <span class="term-dot td-green"></span>
+      <span class="term-title">SCADA LIVE FEED</span>
+    </div>
+    <div class="term-body" id="termFeed"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FEATURES STRIP
+══════════════════════════════════════════════════ -->
+<section class="features-strip">
+  <div class="strip-ticker" id="stripTicker">
+    <span>⚛️ REACTOR UNIT</span><span class="sep">◆</span>
+    <span>🔥 BOILER UNIT</span><span class="sep">◆</span>
+    <span>❄️ COOLING UNIT</span><span class="sep">◆</span>
+    <span>🛢️ STORAGE TANK</span><span class="sep">◆</span>
+    <span>📊 REAL-TIME ANALYTICS</span><span class="sep">◆</span>
+    <span>🚨 THRESHOLD ALERTS</span><span class="sep">◆</span>
+    <span>📄 PDF REPORTS</span><span class="sep">◆</span>
+    <span>🗄️ SQLITE DATABASE</span><span class="sep">◆</span>
+    <span>⚛️ REACTOR UNIT</span><span class="sep">◆</span>
+    <span>🔥 BOILER UNIT</span><span class="sep">◆</span>
+    <span>❄️ COOLING UNIT</span><span class="sep">◆</span>
+    <span>🛢️ STORAGE TANK</span><span class="sep">◆</span>
+    <span>📊 REAL-TIME ANALYTICS</span><span class="sep">◆</span>
+    <span>🚨 THRESHOLD ALERTS</span><span class="sep">◆</span>
+    <span>📄 PDF REPORTS</span><span class="sep">◆</span>
+    <span>🗄️ SQLITE DATABASE</span><span class="sep">◆</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION: PLANT UNITS OVERVIEW
+══════════════════════════════════════════════════ -->
+<section class="section units-overview">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">PLANT UNITS</div>
+      <h2 class="section-title">4 Units. <span class="accent">All Live.</span><br/>All Monitored.</h2>
+      <p class="section-desc">Every plant unit is tracked independently with its own thresholds,
+      alert rules, trend history, and status indicator.</p>
+    </div>
+
+    <div class="units-grid">
+      <!-- Reactor -->
+      <div class="unit-card" data-unit="reactor">
+        <div class="uc-accent"></div>
+        <div class="uc-header">
+          <div class="uc-icon">⚛️</div>
+          <div>
+            <div class="uc-name">Reactor Unit</div>
+            <div class="uc-code">R-101 · Chemical Reactor</div>
+          </div>
+          <div class="uc-status" id="rs-reactor">
+            <span class="sdot normal"></span><span>NORMAL</span>
+          </div>
+        </div>
+        <div class="uc-params">
+          <div class="uc-param"><span class="pname">🌡 Temperature</span><span class="pval" id="rv-temp">--</span></div>
+          <div class="uc-param"><span class="pname">💨 Pressure</span>   <span class="pval" id="rv-pres">--</span></div>
+          <div class="uc-param"><span class="pname">🧪 pH Level</span>   <span class="pval" id="rv-ph">--</span></div>
+          <div class="uc-param"><span class="pname">🌊 Flow Rate</span>  <span class="pval" id="rv-flow">--</span></div>
+        </div>
+        <a href="units.html#reactor" class="uc-link">View Details →</a>
+      </div>
+
+      <!-- Boiler -->
+      <div class="unit-card" data-unit="boiler">
+        <div class="uc-accent"></div>
+        <div class="uc-header">
+          <div class="uc-icon">🔥</div>
+          <div>
+            <div class="uc-name">Boiler Unit</div>
+            <div class="uc-code">B-202 · Steam Boiler</div>
+          </div>
+          <div class="uc-status" id="rs-boiler">
+            <span class="sdot normal"></span><span>NORMAL</span>
+          </div>
+        </div>
+        <div class="uc-params">
+          <div class="uc-param"><span class="pname">🌡 Temperature</span><span class="pval" id="bv-temp">--</span></div>
+          <div class="uc-param"><span class="pname">💨 Pressure</span>   <span class="pval" id="bv-pres">--</span></div>
+          <div class="uc-param"><span class="pname">🧪 pH Level</span>   <span class="pval" id="bv-ph">--</span></div>
+          <div class="uc-param"><span class="pname">🌊 Flow Rate</span>  <span class="pval" id="bv-flow">--</span></div>
+        </div>
+        <a href="units.html#boiler" class="uc-link">View Details →</a>
+      </div>
+
+      <!-- Cooling -->
+      <div class="unit-card" data-unit="cooling">
+        <div class="uc-accent"></div>
+        <div class="uc-header">
+          <div class="uc-icon">❄️</div>
+          <div>
+            <div class="uc-name">Cooling Unit</div>
+            <div class="uc-code">C-303 · Heat Exchanger</div>
+          </div>
+          <div class="uc-status" id="rs-cooling">
+            <span class="sdot normal"></span><span>NORMAL</span>
+          </div>
+        </div>
+        <div class="uc-params">
+          <div class="uc-param"><span class="pname">🌡 Temperature</span><span class="pval" id="cv-temp">--</span></div>
+          <div class="uc-param"><span class="pname">💨 Pressure</span>   <span class="pval" id="cv-pres">--</span></div>
+          <div class="uc-param"><span class="pname">🧪 pH Level</span>   <span class="pval" id="cv-ph">--</span></div>
+          <div class="uc-param"><span class="pname">🌊 Flow Rate</span>  <span class="pval" id="cv-flow">--</span></div>
+        </div>
+        <a href="units.html#cooling" class="uc-link">View Details →</a>
+      </div>
+
+      <!-- Storage -->
+      <div class="unit-card" data-unit="storage">
+        <div class="uc-accent"></div>
+        <div class="uc-header">
+          <div class="uc-icon">🛢️</div>
+          <div>
+            <div class="uc-name">Storage Tank</div>
+            <div class="uc-code">T-404 · Storage Vessel</div>
+          </div>
+          <div class="uc-status" id="rs-storage">
+            <span class="sdot normal"></span><span>NORMAL</span>
+          </div>
+        </div>
+        <div class="uc-params">
+          <div class="uc-param"><span class="pname">🌡 Temperature</span><span class="pval" id="sv-temp">--</span></div>
+          <div class="uc-param"><span class="pname">💨 Pressure</span>   <span class="pval" id="sv-pres">--</span></div>
+          <div class="uc-param"><span class="pname">🧪 pH Level</span>   <span class="pval" id="sv-ph">--</span></div>
+          <div class="uc-param"><span class="pname">🌊 Flow Rate</span>  <span class="pval" id="sv-flow">--</span></div>
+        </div>
+        <a href="units.html#storage" class="uc-link">View Details →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION: FEATURES
+══════════════════════════════════════════════════ -->
+<section class="section features-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">CAPABILITIES</div>
+      <h2 class="section-title">Everything You Need for<br/><span class="accent">Industrial Monitoring</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card fc-large">
+        <div class="feat-icon">📡</div>
+        <h3>Real-Time Live Monitoring</h3>
+        <p>Auto-refresh every 3–30 seconds. All 4 plant units update independently with fresh sensor data on every tick.</p>
+        <div class="feat-visual fv-live">
+          <div class="fv-bar" style="height:60%"></div>
+          <div class="fv-bar" style="height:80%"></div>
+          <div class="fv-bar" style="height:45%"></div>
+          <div class="fv-bar" style="height:90%"></div>
+          <div class="fv-bar" style="height:55%"></div>
+          <div class="fv-bar" style="height:70%"></div>
+          <div class="fv-bar" style="height:85%"></div>
+          <div class="fv-bar" style="height:40%"></div>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🚨</div>
+        <h3>Threshold Alert Engine</h3>
+        <p>Per-section thresholds fire WARNING and CRITICAL alarms instantly. Blinking animated banners for critical states.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🗄️</div>
+        <h3>SQLite Database</h3>
+        <p>Every reading, alert and maintenance note is persisted in a local SQLite database with full timestamp audit trail.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📈</div>
+        <h3>Trend Charts</h3>
+        <p>Interactive Plotly time-series charts for all 4 parameters with critical threshold lines and hover tooltips.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📄</div>
+        <h3>PDF Reports</h3>
+        <p>One-click PDF export with parameter summary tables, full alert log, and recent readings. Powered by ReportLab.</p>
+      </div>
+      <div class="feat-card fc-large">
+        <div class="feat-icon">⚙️</div>
+        <h3>Simulation Engine</h3>
+        <p>Three simulation modes let you demo any scenario: <strong>Normal</strong> mode stays within safe ranges,
+        <strong>Degraded</strong> drifts toward warning limits, and <strong>Fault</strong> fires a random critical spike.
+        Adjustable speed multiplier from 0.5× to 3×.</p>
+        <div class="feat-modes">
+          <span class="mode-badge mode-normal">● NORMAL</span>
+          <span class="mode-badge mode-warn">⚠ DEGRADED</span>
+          <span class="mode-badge mode-crit">✖ FAULT</span>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔧</div>
+        <h3>Maintenance Log</h3>
+        <p>Operators can log observations, actions taken, and inspection notes — with section tagging and CSV export.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏭</div>
+        <h3>Multi-Section Comparison</h3>
+        <p>Cross-unit bar charts compare average parameter values across all plant sections in one view.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION: PARAMETERS TABLE
+══════════════════════════════════════════════════ -->
+<section class="section params-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">OPERATING RANGES</div>
+      <h2 class="section-title">Parameter <span class="accent">Thresholds</span></h2>
+    </div>
+    <div class="params-table-wrap">
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>Parameter</th><th>Unit</th>
+            <th>Safe Min</th><th>Safe Max</th>
+            <th>Warning</th><th>Critical</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="picon">🌡️</span> Temperature</td>
+            <td>°C</td>
+            <td class="val-good">40</td><td class="val-good">90</td>
+            <td class="val-warn">90 – 100</td>
+            <td class="val-crit">&gt; 100</td>
+          </tr>
+          <tr>
+            <td><span class="picon">💨</span> Pressure</td>
+            <td>bar</td>
+            <td class="val-good">1</td><td class="val-good">5</td>
+            <td class="val-warn">5 – 8</td>
+            <td class="val-crit">&gt; 8</td>
+          </tr>
+          <tr>
+            <td><span class="picon">🧪</span> pH Level</td>
+            <td>—</td>
+            <td class="val-good">5</td><td class="val-good">9</td>
+            <td class="val-warn">4–5 or 9–10</td>
+            <td class="val-crit">&lt; 4 or &gt; 10</td>
+          </tr>
+          <tr>
+            <td><span class="picon">🌊</span> Flow Rate</td>
+            <td>L/min</td>
+            <td class="val-good">20</td><td class="val-good">100</td>
+            <td class="val-warn">10–20 or 100–130</td>
+            <td class="val-crit">&lt; 10 or &gt; 130</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="params-note">Each plant section (Reactor, Boiler, Cooling, Storage) has tuned overrides.
+    The Boiler Unit, for example, safely operates at up to 150 °C.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION: TECH STACK
+══════════════════════════════════════════════════ -->
+<section class="section tech-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">TECH STACK</div>
+      <h2 class="section-title">Built With <span class="accent">Modern Tools</span></h2>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-logo tl-streamlit">ST</div>
+        <div class="tech-name">Streamlit</div>
+        <div class="tech-desc">Web UI framework</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-logo tl-python">Py</div>
+        <div class="tech-name">Python 3.10+</div>
+        <div class="tech-desc">Core language</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-logo tl-plotly">Pl</div>
+        <div class="tech-name">Plotly</div>
+        <div class="tech-desc">Interactive charts</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-logo tl-pandas">Pd</div>
+        <div class="tech-name">Pandas</div>
+        <div class="tech-desc">Data handling</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-logo tl-sqlite">DB</div>
+        <div class="tech-name">SQLite</div>
+        <div class="tech-desc">Persistence layer</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-logo tl-rl">RL</div>
+        <div class="tech-name">ReportLab</div>
+        <div class="tech-desc">PDF generation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION: QUICK START
+══════════════════════════════════════════════════ -->
+<section class="section quickstart-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">QUICK START</div>
+      <h2 class="section-title">Running in <span class="accent">3 Steps</span></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Install Dependencies</h3>
+        <div class="code-block"><pre>pip install -r requirements.txt</pre></div>
+        <p>Installs Streamlit, Pandas, Plotly, ReportLab, and streamlit-autorefresh.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Launch the App</h3>
+        <div class="code-block"><pre>streamlit run app.py</pre></div>
+        <p>Opens your browser automatically at <strong>http://localhost:8501</strong></p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Start Monitoring</h3>
+        <div class="code-block"><pre># Enable Auto-Refresh
+# Click Simulate → Record
+# Switch to Fault mode</pre></div>
+        <p>All 4 plant units update live. Switch to Fault mode to trigger alarms.</p>
+      </div>
+    </div>
+    <div class="qs-cta">
+      <a href="dashboard.html" class="cta-primary">Open Full Dashboard →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">⚗ CHEMMONITOR PRO</div>
+        <p>Industrial SCADA-grade chemical process monitoring built with Python & Streamlit.</p>
+        <div class="footer-status">
+          <span class="fs-dot"></span> All Systems Operational
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="fc-title">Pages</div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="units.html">Plant Units</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="fc-title">Parameters</div>
+        <ul>
+          <li>Temperature (°C)</li>
+          <li>Pressure (bar)</li>
+          <li>pH Level</li>
+          <li>Flow Rate (L/min)</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="fc-title">Stack</div>
+        <ul>
+          <li>Python 3.10+</li>
+          <li>Streamlit</li>
+          <li>Plotly &amp; Pandas</li>
+          <li>SQLite + ReportLab</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 ChemMonitor Pro · Built for Industrial Monitoring</span>
+      <span>v3.0</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

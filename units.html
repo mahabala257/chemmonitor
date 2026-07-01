@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plant Units — ChemMonitor Pro</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⚗</span>
+      <span class="logo-text">CHEM<span class="logo-accent">MONITOR</span></span>
+      <span class="logo-badge">PRO v3</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li><a href="units.html" class="nav-link active">Plant Units</a></li>
+      <li><a href="reports.html" class="nav-link">Reports</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="ph-tag">PLANT UNITS</div>
+    <h1 class="ph-title">All 4 Units. <span class="accent">Simultaneously.</span></h1>
+    <p class="ph-desc">Each plant unit operates with independent thresholds, simulation parameters, and alert rules. Select a unit below for full detail.</p>
+  </div>
+</section>
+
+<!-- UNIT TABS -->
+<section class="section">
+  <div class="container">
+    <div class="unit-page-tabs">
+      <button class="upt active" data-unit="reactor">⚛️ Reactor Unit</button>
+      <button class="upt" data-unit="boiler">🔥 Boiler Unit</button>
+      <button class="upt" data-unit="cooling">❄️ Cooling Unit</button>
+      <button class="upt" data-unit="storage">🛢️ Storage Tank</button>
+    </div>
+
+    <!-- UNIT DETAIL PANELS -->
+    <div class="unit-detail-panel active" id="udp-reactor">
+      <div class="udp-header">
+        <div class="udp-icon-wrap udp-reactor">⚛️</div>
+        <div>
+          <h2 class="udp-name">Reactor Unit</h2>
+          <div class="udp-code">R-101 · Chemical Reactor · High-Pressure Zone</div>
+          <div class="udp-status-pill" id="up-status-reactor">
+            <span class="sdot normal"></span> NORMAL
+          </div>
+        </div>
+        <div class="udp-live-vals">
+          <div class="ulv"><span id="ulv-r-temp">--</span><span class="ulv-u">°C</span></div>
+          <div class="ulv"><span id="ulv-r-pres">--</span><span class="ulv-u">bar</span></div>
+          <div class="ulv"><span id="ulv-r-ph">--</span><span class="ulv-u">pH</span></div>
+          <div class="ulv"><span id="ulv-r-flow">--</span><span class="ulv-u">L/min</span></div>
+        </div>
+      </div>
+
+      <div class="udp-body">
+        <div class="udp-col">
+          <h4>Operating Specifications</h4>
+          <table class="spec-table">
+            <tr><td>Safe Temp Range</td><td class="spec-val">60 – 110 °C</td></tr>
+            <tr><td>Critical Temp</td><td class="spec-val spec-crit">&gt; 130 °C</td></tr>
+            <tr><td>Safe Pressure</td><td class="spec-val">2 – 8 bar</td></tr>
+            <tr><td>Critical Pressure</td><td class="spec-val spec-crit">&gt; 12 bar</td></tr>
+            <tr><td>Safe pH</td><td class="spec-val">5 – 9</td></tr>
+            <tr><td>Safe Flow Rate</td><td class="spec-val">20 – 100 L/min</td></tr>
+          </table>
+
+          <h4 style="margin-top:20px">Description</h4>
+          <p class="udp-desc">The Reactor Unit (R-101) is the core processing unit where the primary chemical reactions occur.
+          It operates at elevated temperature and pressure compared to other units. The high-pressure thresholds (up to 12 bar critical)
+          reflect the elevated operating conditions required for optimal reaction kinetics.</p>
+        </div>
+
+        <div class="udp-col">
+          <h4>Live Gauges</h4>
+          <div class="unit-gauges-grid">
+            <div id="ug-r-temp" class="unit-gauge"></div>
+            <div id="ug-r-pres" class="unit-gauge"></div>
+            <div id="ug-r-ph"   class="unit-gauge"></div>
+            <div id="ug-r-flow" class="unit-gauge"></div>
+          </div>
+        </div>
+      </div>
+      <div class="udp-trend-head">Temperature Trend</div>
+      <div id="utrend-reactor" class="udp-trend-chart"></div>
+    </div>
+
+    <!-- BOILER -->
+    <div class="unit-detail-panel" id="udp-boiler">
+      <div class="udp-header">
+        <div class="udp-icon-wrap udp-boiler">🔥</div>
+        <div>
+          <h2 class="udp-name">Boiler Unit</h2>
+          <div class="udp-code">B-202 · Steam Boiler · High-Temperature Zone</div>
+          <div class="udp-status-pill" id="up-status-boiler">
+            <span class="sdot normal"></span> NORMAL
+          </div>
+        </div>
+        <div class="udp-live-vals">
+          <div class="ulv"><span id="ulv-b-temp">--</span><span class="ulv-u">°C</span></div>
+          <div class="ulv"><span id="ulv-b-pres">--</span><span class="ulv-u">bar</span></div>
+          <div class="ulv"><span id="ulv-b-ph">--</span><span class="ulv-u">pH</span></div>
+          <div class="ulv"><span id="ulv-b-flow">--</span><span class="ulv-u">L/min</span></div>
+        </div>
+      </div>
+      <div class="udp-body">
+        <div class="udp-col">
+          <h4>Operating Specifications</h4>
+          <table class="spec-table">
+            <tr><td>Safe Temp Range</td><td class="spec-val">80 – 150 °C</td></tr>
+            <tr><td>Critical Temp</td><td class="spec-val spec-crit">&gt; 180 °C</td></tr>
+            <tr><td>Safe Pressure</td><td class="spec-val">3 – 10 bar</td></tr>
+            <tr><td>Critical Pressure</td><td class="spec-val spec-crit">&gt; 14 bar</td></tr>
+            <tr><td>Safe pH</td><td class="spec-val">5 – 9</td></tr>
+            <tr><td>Safe Flow Rate</td><td class="spec-val">20 – 100 L/min</td></tr>
+          </table>
+          <h4 style="margin-top:20px">Description</h4>
+          <p class="udp-desc">The Boiler Unit (B-202) generates steam for the process. Operating at the highest temperatures
+          in the plant (up to 150°C normal, 180°C critical), it requires especially close monitoring.
+          Pressure management is critical to prevent catastrophic failure.</p>
+        </div>
+        <div class="udp-col">
+          <h4>Live Gauges</h4>
+          <div class="unit-gauges-grid">
+            <div id="ug-b-temp" class="unit-gauge"></div>
+            <div id="ug-b-pres" class="unit-gauge"></div>
+            <div id="ug-b-ph"   class="unit-gauge"></div>
+            <div id="ug-b-flow" class="unit-gauge"></div>
+          </div>
+        </div>
+      </div>
+      <div class="udp-trend-head">Temperature Trend</div>
+      <div id="utrend-boiler" class="udp-trend-chart"></div>
+    </div>
+
+    <!-- COOLING -->
+    <div class="unit-detail-panel" id="udp-cooling">
+      <div class="udp-header">
+        <div class="udp-icon-wrap udp-cooling">❄️</div>
+        <div>
+          <h2 class="udp-name">Cooling Unit</h2>
+          <div class="udp-code">C-303 · Heat Exchanger · Low-Temperature Zone</div>
+          <div class="udp-status-pill" id="up-status-cooling">
+            <span class="sdot normal"></span> NORMAL
+          </div>
+        </div>
+        <div class="udp-live-vals">
+          <div class="ulv"><span id="ulv-c-temp">--</span><span class="ulv-u">°C</span></div>
+          <div class="ulv"><span id="ulv-c-pres">--</span><span class="ulv-u">bar</span></div>
+          <div class="ulv"><span id="ulv-c-ph">--</span><span class="ulv-u">pH</span></div>
+          <div class="ulv"><span id="ulv-c-flow">--</span><span class="ulv-u">L/min</span></div>
+        </div>
+      </div>
+      <div class="udp-body">
+        <div class="udp-col">
+          <h4>Operating Specifications</h4>
+          <table class="spec-table">
+            <tr><td>Safe Temp Range</td><td class="spec-val">5 – 40 °C</td></tr>
+            <tr><td>Critical Temp</td><td class="spec-val spec-crit">&gt; 55 °C</td></tr>
+            <tr><td>Safe Pressure</td><td class="spec-val">1 – 5 bar</td></tr>
+            <tr><td>Critical Pressure</td><td class="spec-val spec-crit">&gt; 8 bar</td></tr>
+            <tr><td>Safe pH</td><td class="spec-val">5 – 9</td></tr>
+            <tr><td>Safe Flow Rate</td><td class="spec-val">20 – 100 L/min</td></tr>
+          </table>
+          <h4 style="margin-top:20px">Description</h4>
+          <p class="udp-desc">The Cooling Unit (C-303) maintains optimal operating temperatures for downstream processes
+          by removing excess heat via heat exchange. It operates at much lower temperatures than other units,
+          and a rising temperature above 40°C signals cooling system degradation.</p>
+        </div>
+        <div class="udp-col">
+          <h4>Live Gauges</h4>
+          <div class="unit-gauges-grid">
+            <div id="ug-c-temp" class="unit-gauge"></div>
+            <div id="ug-c-pres" class="unit-gauge"></div>
+            <div id="ug-c-ph"   class="unit-gauge"></div>
+            <div id="ug-c-flow" class="unit-gauge"></div>
+          </div>
+        </div>
+      </div>
+      <div class="udp-trend-head">Temperature Trend</div>
+      <div id="utrend-cooling" class="udp-trend-chart"></div>
+    </div>
+
+    <!-- STORAGE -->
+    <div class="unit-detail-panel" id="udp-storage">
+      <div class="udp-header">
+        <div class="udp-icon-wrap udp-storage">🛢️</div>
+        <div>
+          <h2 class="udp-name">Storage Tank</h2>
+          <div class="udp-code">T-404 · Storage Vessel · Ambient Zone</div>
+          <div class="udp-status-pill" id="up-status-storage">
+            <span class="sdot normal"></span> NORMAL
+          </div>
+        </div>
+        <div class="udp-live-vals">
+          <div class="ulv"><span id="ulv-s-temp">--</span><span class="ulv-u">°C</span></div>
+          <div class="ulv"><span id="ulv-s-pres">--</span><span class="ulv-u">bar</span></div>
+          <div class="ulv"><span id="ulv-s-ph">--</span><span class="ulv-u">pH</span></div>
+          <div class="ulv"><span id="ulv-s-flow">--</span><span class="ulv-u">L/min</span></div>
+        </div>
+      </div>
+      <div class="udp-body">
+        <div class="udp-col">
+          <h4>Operating Specifications</h4>
+          <table class="spec-table">
+            <tr><td>Safe Temp Range</td><td class="spec-val">40 – 90 °C</td></tr>
+            <tr><td>Critical Temp</td><td class="spec-val spec-crit">&gt; 100 °C</td></tr>
+            <tr><td>Safe Pressure</td><td class="spec-val">1 – 5 bar</td></tr>
+            <tr><td>Critical Pressure</td><td class="spec-val spec-crit">&gt; 8 bar</td></tr>
+            <tr><td>Safe pH</td><td class="spec-val">5 – 9</td></tr>
+            <tr><td>Safe Flow Rate</td><td class="spec-val">5 – 60 L/min</td></tr>
+          </table>
+          <h4 style="margin-top:20px">Description</h4>
+          <p class="udp-desc">The Storage Tank (T-404) holds processed chemicals prior to dispatch or further processing.
+          It has the most conservative flow rate thresholds (5–60 L/min) to prevent tank overflow or depletion.
+          Regular pH monitoring prevents corrosion of tank walls.</p>
+        </div>
+        <div class="udp-col">
+          <h4>Live Gauges</h4>
+          <div class="unit-gauges-grid">
+            <div id="ug-s-temp" class="unit-gauge"></div>
+            <div id="ug-s-pres" class="unit-gauge"></div>
+            <div id="ug-s-ph"   class="unit-gauge"></div>
+            <div id="ug-s-flow" class="unit-gauge"></div>
+          </div>
+        </div>
+      </div>
+      <div class="udp-trend-head">Temperature Trend</div>
+      <div id="utrend-storage" class="udp-trend-chart"></div>
+    </div>
+
+    <!-- Simulate button -->
+    <div style="text-align:center;margin-top:32px">
+      <button class="cta-primary" id="unitsSimBtn" style="cursor:pointer;border:none">
+        🔀 Simulate All Units
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center">
+      <span>© 2025 ChemMonitor Pro · <a href="index.html">Home</a> · <a href="dashboard.html">Dashboard</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/units.js"></script>
+</body>
+</html>

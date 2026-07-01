@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — ChemMonitor Pro</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body class="dashboard-page">
+<div class="scanlines"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⚗</span>
+      <span class="logo-text">CHEM<span class="logo-accent">MONITOR</span></span>
+      <span class="logo-badge">PRO v3</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+      <li><a href="units.html" class="nav-link">Plant Units</a></li>
+      <li><a href="reports.html" class="nav-link">Reports</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar" id="dashSidebar">
+    <div class="dsb-header">
+      <div class="dsb-title">CONTROL PANEL</div>
+    </div>
+
+    <div class="dsb-section">
+      <div class="dsb-label">Simulation Mode</div>
+      <div class="sim-mode-btns">
+        <button class="smb active" data-mode="normal">Normal</button>
+        <button class="smb" data-mode="degraded">Degraded</button>
+        <button class="smb danger" data-mode="fault">Fault</button>
+      </div>
+    </div>
+
+    <div class="dsb-section">
+      <div class="dsb-label">Simulation Speed: <span id="speedVal">1.0×</span></div>
+      <input type="range" class="speed-slider" id="speedSlider" min="0.5" max="3" step="0.5" value="1"/>
+    </div>
+
+    <div class="dsb-section">
+      <div class="dsb-label">Live Monitoring</div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="autoRefresh"/>
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+        <span class="toggle-label">Auto-Refresh</span>
+      </label>
+      <div class="dsb-label" style="margin-top:10px">Interval (s)</div>
+      <select class="dsb-select" id="refreshInterval">
+        <option value="3000">3s</option>
+        <option value="5000" selected>5s</option>
+        <option value="10000">10s</option>
+        <option value="15000">15s</option>
+        <option value="30000">30s</option>
+      </select>
+    </div>
+
+    <div class="dsb-section">
+      <button class="dsb-btn" id="simulateBtn">🔀 Simulate All Units</button>
+      <button class="dsb-btn dsb-btn-outline" id="clearHistBtn">🗑 Clear History</button>
+    </div>
+
+    <div class="dsb-section">
+      <div class="dsb-label">Fleet Overview</div>
+      <div class="fleet-overview">
+        <div class="fo-item fo-ok">
+          <span class="fo-count" id="fo-ok">4</span>
+          <span class="fo-lbl">🟢 Normal</span>
+        </div>
+        <div class="fo-item fo-warn">
+          <span class="fo-count" id="fo-warn">0</span>
+          <span class="fo-lbl">🟡 Warning</span>
+        </div>
+        <div class="fo-item fo-crit">
+          <span class="fo-count" id="fo-crit">0</span>
+          <span class="fo-lbl">🔴 Critical</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dsb-section">
+      <div class="dsb-label">Active Alerts</div>
+      <div class="sidebar-alerts" id="sidebarAlerts">
+        <div class="sa-none">✅ All Clear</div>
+      </div>
+    </div>
+
+    <div class="dsb-section">
+      <a href="reports.html" class="dsb-btn">📄 View Reports</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dash-main">
+
+    <!-- TOP BAR -->
+    <div class="dash-topbar">
+      <div class="dtb-left">
+        <div class="dtb-title">LIVE SCADA DASHBOARD</div>
+        <div class="dtb-sub">Chemical Process Monitoring System · v3.0</div>
+      </div>
+      <div class="dtb-center">
+        <div class="dtb-clock" id="dashClock">--:--:--</div>
+        <div class="dtb-live"><span class="live-dot"></span> LIVE</div>
+      </div>
+      <div class="dtb-right">
+        <div class="dtb-status" id="dtbStatus">
+          <span class="dts-dot normal"></span>
+          <span class="dts-text">PLANT NORMAL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🏭 LIVE PLANT UNITS MONITORING -->
+    <div class="dash-section-head">🏭 Live Plant Units Monitoring</div>
+    <div class="dash-units-grid" id="dashUnitsGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- METRIC STRIP -->
+    <div class="dash-section-head">📊 Selected Unit Deep-Dive</div>
+    <div class="focus-tabs">
+      <button class="ftab active" data-unit="reactor">⚛️ Reactor</button>
+      <button class="ftab" data-unit="boiler">🔥 Boiler</button>
+      <button class="ftab" data-unit="cooling">❄️ Cooling</button>
+      <button class="ftab" data-unit="storage">🛢️ Storage</button>
+    </div>
+
+    <!-- METRICS ROW -->
+    <div class="metrics-row" id="metricsRow">
+      <div class="metric-card">
+        <div class="mc-icon">🌡️</div>
+        <div class="mc-val" id="mc-temp">--</div>
+        <div class="mc-label">Temperature (°C)</div>
+        <div class="mc-delta" id="mcd-temp"></div>
+      </div>
+      <div class="metric-card">
+        <div class="mc-icon">💨</div>
+        <div class="mc-val" id="mc-pres">--</div>
+        <div class="mc-label">Pressure (bar)</div>
+        <div class="mc-delta" id="mcd-pres"></div>
+      </div>
+      <div class="metric-card">
+        <div class="mc-icon">🧪</div>
+        <div class="mc-val" id="mc-ph">--</div>
+        <div class="mc-label">pH Level</div>
+        <div class="mc-delta" id="mcd-ph"></div>
+      </div>
+      <div class="metric-card">
+        <div class="mc-icon">🌊</div>
+        <div class="mc-val" id="mc-flow">--</div>
+        <div class="mc-label">Flow Rate (L/min)</div>
+        <div class="mc-delta" id="mcd-flow"></div>
+      </div>
+    </div>
+
+    <!-- GAUGE ROW -->
+    <div class="dash-section-head">🎯 Instrument Gauges</div>
+    <div class="gauges-row">
+      <div class="gauge-wrap"><div id="gauge-temp" class="gauge-chart"></div></div>
+      <div class="gauge-wrap"><div id="gauge-pres" class="gauge-chart"></div></div>
+      <div class="gauge-wrap"><div id="gauge-ph"   class="gauge-chart"></div></div>
+      <div class="gauge-wrap"><div id="gauge-flow" class="gauge-chart"></div></div>
+    </div>
+
+    <!-- STATUS TABLE + ALARM CONSOLE -->
+    <div class="two-col-grid">
+      <div>
+        <div class="dash-section-head">🚦 Process Status Panel</div>
+        <table class="status-table" id="statusTable">
+          <thead><tr><th>Parameter</th><th>Value</th><th>Status</th></tr></thead>
+          <tbody id="statusTableBody"></tbody>
+        </table>
+      </div>
+      <div>
+        <div class="dash-section-head">🚨 Alarm Console</div>
+        <div class="alarm-console" id="alarmConsole">
+          <div class="alarm-ok">✅ ALL SYSTEMS NORMAL</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TREND CHARTS -->
+    <div class="dash-section-head">📈 Trend Analysis</div>
+    <div class="chart-tabs">
+      <button class="ctab active" data-param="temperature">🌡 Temperature</button>
+      <button class="ctab" data-param="pressure">💨 Pressure</button>
+      <button class="ctab" data-param="ph">🧪 pH Level</button>
+      <button class="ctab" data-param="flow_rate">🌊 Flow Rate</button>
+    </div>
+    <div class="chart-container">
+      <div id="trendChart"></div>
+    </div>
+
+    <!-- HISTORY TABLE -->
+    <div class="dash-section-head">📋 Reading History</div>
+    <div class="history-wrap">
+      <table class="history-table" id="historyTable">
+        <thead>
+          <tr><th>#</th><th>Time</th><th>Unit</th><th>Temp (°C)</th><th>Pressure (bar)</th><th>pH</th><th>Flow (L/min)</th><th>Status</th></tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+      <div class="history-empty" id="historyEmpty">No readings recorded yet. Click Simulate All Units to begin.</div>
+    </div>
+
+  </main>
+</div><!-- /.dash-layout -->
+
+<script src="js/data.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
